@@ -74,7 +74,7 @@ jobs:
 
       - name: Create GitHub Release
         if: steps.check_tag.outputs.exists == 'false'
-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60
         with:
           tag_name: ${{ steps.version.outputs.tag }}
           name: ${{ steps.version.outputs.tag }}
@@ -112,7 +112,7 @@ jobs:
           version: 11
 
       - name: Setup Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce 
         with:
           node-version: 22
           cache: pnpm
@@ -124,7 +124,7 @@ jobs:
         run: pnpm dlx @vscode/vsce package --target ${{ matrix.target }}
 
       - name: Upload VSIX to release
-        uses: softprops/action-gh-release@8a0cd651e5b2365bd640854a3fa5dfc70e4875f3
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60
         with:
           tag_name: ${{ needs.release.outputs.tag }}
           files: "*.vsix"
